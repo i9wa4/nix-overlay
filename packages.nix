@@ -5,6 +5,25 @@ let
   npm = pkgs.callPackage ./npm-package.nix;
 in
 {
+  panepals = release {
+    pname = "panepals";
+    mainProgram = "panepals";
+    description = "PanePals messaging for AI agents in tmux";
+    homepage = "https://github.com/i9wa4/tmux-panepals";
+    license = lib.licenses.mit;
+    releaseUrl = version: "https://github.com/i9wa4/tmux-panepals/releases/download/v${version}";
+  };
+  markdown-formatter = release {
+    pname = "markdown-formatter";
+    mainProgram = "markdown-formatter";
+    description = "Format Markdown headings and tables";
+    homepage = "https://github.com/i9wa4/markdown-formatter";
+    license = lib.licenses.mit;
+    releaseUrl = version: "https://github.com/i9wa4/markdown-formatter/releases/download/v${version}";
+    postInstall = ''
+      ln -s markdown-formatter "$out/bin/mdfmt"
+    '';
+  };
   waza = release {
     pname = "waza";
     mainProgram = "waza";

@@ -22,6 +22,8 @@ jobs:
       fail-fast: false
       matrix:
         package:
+          - panepals
+          - markdown-formatter
           - waza
           - databricks-cli
           - reco

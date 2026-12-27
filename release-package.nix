@@ -9,6 +9,7 @@
   description,
   license,
   releaseUrl,
+  postInstall ? "",
   installInLibexec ? false,
 }:
 let
@@ -18,7 +19,7 @@ let
   isZip = lib.hasSuffix ".zip" asset.asset;
 in
 stdenvNoCC.mkDerivation {
-  inherit pname;
+  inherit pname postInstall;
   inherit (source) version;
 
   src = fetchurl {
@@ -30,7 +31,14 @@ stdenvNoCC.mkDerivation {
   dontUnpack = true;
 
   installPhase =
-    if isZip then
+    if lib.hasSuffix ".tar.gz" asset.asset then
+      ''
+        runHook preInstall
+        tar -xzf "$src" ${mainProgram}
+        install -Dm755 ${mainProgram} "$out/bin/${mainProgram}"
+        runHook postInstall
+      ''
+    else if isZip then
       ''
         runHook preInstall
         unzip -q "$src" -d unpacked

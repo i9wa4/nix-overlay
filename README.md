@@ -3,16 +3,18 @@
 Personal Nix packages, apps and overlay for Apple Silicon macOS, AArch64 Linux
 and x86-64 Linux.
 
-| Package        | Executable(s)                 | Source                                                                  |
-| -------------- | ----------------------------- | ----------------------------------------------------------------------- |
-| waza           | waza                          | [Waza releases](https://github.com/microsoft/waza/releases)             |
-| databricks-cli | databricks                    | [Databricks CLI releases](https://github.com/databricks/cli/releases)   |
-| reco           | reco                          | [reco releases](https://github.com/tmknom/reco/releases)                |
-| terraform      | terraform                     | [HashiCorp releases](https://releases.hashicorp.com/terraform/)         |
-| safe-chain     | safe-chain                    | [Safe Chain releases](https://github.com/AikidoSec/safe-chain/releases) |
-| cf             | cf, cloudflare                | [npm](https://www.npmjs.com/package/cf)                                 |
-| vde-layout     | vde-layout                    | [npm](https://www.npmjs.com/package/vde-layout)                         |
-| vde-monitor    | vde-monitor, vde-monitor-hook | [npm](https://www.npmjs.com/package/vde-monitor)                        |
+| Package            | Executable(s)                 | Source                                                                  |
+| ------------------ | ----------------------------- | ----------------------------------------------------------------------- |
+| panepals           | panepals                      | [PanePals releases](https://github.com/i9wa4/tmux-panepals/releases)    |
+| markdown-formatter | markdown-formatter, mdfmt     | [mdfmt releases](https://github.com/i9wa4/markdown-formatter/releases)  |
+| waza               | waza                          | [Waza releases](https://github.com/microsoft/waza/releases)             |
+| databricks-cli     | databricks                    | [Databricks CLI releases](https://github.com/databricks/cli/releases)   |
+| reco               | reco                          | [reco releases](https://github.com/tmknom/reco/releases)                |
+| terraform          | terraform                     | [HashiCorp releases](https://releases.hashicorp.com/terraform/)         |
+| safe-chain         | safe-chain                    | [Safe Chain releases](https://github.com/AikidoSec/safe-chain/releases) |
+| cf                 | cf, cloudflare                | [npm](https://www.npmjs.com/package/cf)                                 |
+| vde-layout         | vde-layout                    | [npm](https://www.npmjs.com/package/vde-layout)                         |
+| vde-monitor        | vde-monitor, vde-monitor-hook | [npm](https://www.npmjs.com/package/vde-monitor)                        |
 
 ## 1. Use
 
@@ -30,7 +32,8 @@ in your nixpkgs configuration.
   each system. Nix packages official binaries without building from source.
   The updater checks stable releases and verifies downloads against GitHub
   asset digests or HashiCorp's signed checksums. It rejects hash changes at
-  the same version.
+  the same version. The PanePals pin also records the release commit so
+  dotfiles can install matching Skills.
 - npm packages: `npm/*/package-lock.json` pins direct and transitive
   dependencies. Nix fetches integrity-pinned tarballs using `importNpmLock`.
 - Dependabot updates npm packages, GitHub Actions and flake inputs. npm version
