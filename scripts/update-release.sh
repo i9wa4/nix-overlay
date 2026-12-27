@@ -16,8 +16,8 @@ else
   repo="${homepage#https://github.com/}"
 fi
 tag="$(
-  gh release list --repo "$repo" --limit 100 --json tagName,isPrerelease \
-    --jq '.[] | select(.isPrerelease | not) | .tagName | select(test("^v?[0-9]+\\.[0-9]+\\.[0-9]+$"))' |
+  gh release list --repo "$repo" --limit 100 --json tagName,isPrerelease,isDraft \
+    --jq '.[] | select(.isPrerelease or .isDraft | not) | .tagName | select(test("^v?[0-9]+\\.[0-9]+\\.[0-9]+$"))' |
     sort -V | tail -n 1
 )"
 [[ -n $tag ]] || {
@@ -60,7 +60,7 @@ else
   gh release view "$tag" --repo "$repo" --json assets >"$tmp_dir/release.json"
   if [[ $package != safe-chain ]]; then
     case "$package" in
-    waza) sums=checksums.txt ;;
+    waza | panepals | markdown-formatter) sums=checksums.txt ;;
     databricks-cli) sums="databricks_cli_${version}_SHA256SUMS" ;;
     reco) sums=SHA256SUMS ;;
     esac
@@ -93,6 +93,13 @@ done
 
 generated="$tmp_dir/source.json"
 jq -n --arg v "$version" --argjson a "$assets_json" '{version: $v, assets: $a}' >"$generated"
+
+if [[ $package == panepals ]]; then
+  rev="$(gh api "repos/$repo/commits/$tag" --jq .sha)"
+  [[ $rev =~ ^[0-9a-f]{40}$ ]] || die "invalid PanePals release commit"
+  jq --arg rev "$rev" '.rev = $rev' "$generated" >"$tmp_dir/panepals.json"
+  mv "$tmp_dir/panepals.json" "$generated"
+fi
 
 changed=false
 if ! cmp -s "$generated" "$target"; then

@@ -50,13 +50,18 @@ in
   smoke = app "smoke" [ pkgs.jq ] ''
     for source in sources/*.json; do
       name="''${source#sources/}"
-      output="$(nix run ".#''${name%.json}" -- --version)"
+      flag=--version
+      case "$name" in
+        panepals.json|markdown-formatter.json) flag=version ;;
+      esac
+      output="$(nix run ".#''${name%.json}" -- "$flag")"
       echo "$output"
       [[ $output == *"$(jq -r .version "$source")"* ]]
     done
     ${packages.cf}/bin/cf --version
     ${packages.vde-layout}/bin/vde-layout --help
     ${packages.vde-monitor}/bin/vde-monitor claude hooks print | jq -e '.hooks | has("PreToolUse")'
+    test -x ${packages.markdown-formatter}/bin/mdfmt
     test -x ${packages.cf}/bin/cloudflare
     test -x ${packages.vde-monitor}/bin/vde-monitor-hook
   '';

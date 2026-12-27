@@ -12,15 +12,6 @@
       url = "github:numtide/treefmt-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    markdown-formatter = {
-      url = "github:i9wa4/markdown-formatter";
-      inputs = {
-        nixpkgs.follows = "nixpkgs";
-        flake-parts.follows = "flake-parts";
-        git-hooks.follows = "git-hooks";
-        treefmt-nix.follows = "treefmt-nix";
-      };
-    };
   };
 
   outputs =
@@ -201,7 +192,7 @@
               };
               markdown-formatter = {
                 enable = true;
-                entry = "${inputs.markdown-formatter.packages.${system}.default}/bin/mdfmt --write";
+                entry = "${tools.markdown-formatter}/bin/mdfmt --write";
                 types = [ "markdown" ];
               };
 
