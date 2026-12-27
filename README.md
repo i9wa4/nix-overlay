@@ -17,7 +17,7 @@ and x86-64 Linux.
 ## 1. Use
 
 ```sh
-nix run github:i9wa4/nix-overlay#databricks-cli -- --version
+nix run 'github:i9wa4/nix-overlay#databricks-cli' -- --version
 ```
 
 Use `overlays.default` to add the packages to nixpkgs. Waza is the default
