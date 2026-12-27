@@ -1,17 +1,17 @@
 {
-  "version": "0.1.2",
+  "version": "0.1.3",
   "assets": {
     "aarch64-darwin": {
-      "asset": "markdown-formatter_0.1.2_darwin_arm64.tar.gz",
-      "hash": "sha256-VJ8098ORHd4lCVa09oe7DJL3kocO0/QUJluEYBU2R3g="
+      "asset": "markdown-formatter_0.1.3_darwin_arm64.tar.gz",
+      "hash": "sha256-9U/zC3Q+Fw0gJTmBKLf0ESDYNIYieHT1BAqkl4KVyts="
     },
     "aarch64-linux": {
-      "asset": "markdown-formatter_0.1.2_linux_arm64.tar.gz",
-      "hash": "sha256-m23RBODLrdZhniPJsDT+lG6uURJspbQVTFeRS5W9yQ4="
+      "asset": "markdown-formatter_0.1.3_linux_arm64.tar.gz",
+      "hash": "sha256-vh+QCMVtP+o4vrPOASa02tAqO/X77yVfMpjseeMjXts="
     },
     "x86_64-linux": {
-      "asset": "markdown-formatter_0.1.2_linux_amd64.tar.gz",
-      "hash": "sha256-WCGOHhCdmMSJOJLn1iZPjkD5y4BOOUfWWLTPztoBhmU="
+      "asset": "markdown-formatter_0.1.3_linux_amd64.tar.gz",
+      "hash": "sha256-sxUXHBFzxz8elhxUUm/KxwzoGsRBvCpEJcZ8F769xaY="
     }
   }
 }
