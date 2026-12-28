@@ -1,0 +1,21 @@
+{
+  "version": "2.1.1",
+  "assets": {
+    "aarch64-darwin": {
+      "asset": "backlog-bun-darwin-arm64",
+      "hash": "sha256-h03maMKUYd1u4Zvig9IOPuyqXZZIk68omPKLpmtgeIc="
+    },
+    "aarch64-linux": {
+      "asset": "backlog-bun-linux-arm64",
+      "hash": "sha256-h2s34ZnC0XhAHCJde+nwGnLCI0cd+RD0OJjEwj0tY+k="
+    },
+    "x86_64-darwin": {
+      "asset": "backlog-bun-darwin-x64",
+      "hash": "sha256-ltUef+r3c9CMfexxJlKPa5xHLxAuVdQNIlAeXBmaaTU="
+    },
+    "x86_64-linux": {
+      "asset": "backlog-bun-linux-x64",
+      "hash": "sha256-kf+Azebs8WQbX5E4PECmSf7UbkpWmGEGMuLmK+/dS0Q="
+    }
+  }
+}

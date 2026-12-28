@@ -24,6 +24,15 @@ in
       ln -s markdown-formatter "$out/bin/mdfmt"
     '';
   };
+  backlog-md = release {
+    pname = "backlog-md";
+    mainProgram = "backlog";
+    description = "Markdown-based task management for Git repositories";
+    homepage = "https://github.com/MrLesk/Backlog.md";
+    license = lib.licenses.mit;
+    releaseUrl = version: "https://github.com/MrLesk/Backlog.md/releases/download/v${version}";
+    preserveBinary = true;
+  };
   waza = release {
     pname = "waza";
     mainProgram = "waza";

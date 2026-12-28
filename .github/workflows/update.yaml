@@ -24,6 +24,7 @@ jobs:
         package:
           - panepals
           - markdown-formatter
+          - backlog-md
           - waza
           - databricks-cli
           - reco
