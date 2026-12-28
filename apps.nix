@@ -53,11 +53,27 @@ in
       flag=--version
       case "$name" in
         panepals.json|markdown-formatter.json) flag=version ;;
+        backlog-md.json) continue ;;
       esac
       output="$(nix run ".#''${name%.json}" -- "$flag")"
       echo "$output"
       [[ $output == *"$(jq -r .version "$source")"* ]]
     done
+    work="$(mktemp -d)"
+    trap 'rm -rf "$work"' EXIT
+    backlog="${packages.backlog-md}/bin/backlog"
+    cmp "${packages.backlog-md.src}" "$backlog"
+    mkdir -p "$work/home" "$work/repo"
+    (
+      cd "$work/repo"
+      fixture=(env -i "HOME=$work/home" "PATH=${pkgs.gitMinimal}/bin:/usr/bin:/bin" "BACKLOG_CWD=$work/repo" "$backlog")
+      version="$("''${fixture[@]}" --version)"
+      echo "$version"
+      [[ $version == "${packages.backlog-md.version}" ]]
+      "''${fixture[@]}" init "Overlay smoke" --defaults --no-git --no-agent-instructions --check-branches false --include-remote false
+      "''${fixture[@]}" task create "Overlay synthetic task"
+      "''${fixture[@]}" task list --plain | grep -F 'Overlay synthetic task'
+    )
     ${packages.cf}/bin/cf --version
     ${packages.vde-layout}/bin/vde-layout --help
     ${packages.vde-monitor}/bin/vde-monitor claude hooks print | jq -e '.hooks | has("PreToolUse")'

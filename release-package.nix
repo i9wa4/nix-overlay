@@ -11,6 +11,7 @@
   releaseUrl,
   postInstall ? "",
   installInLibexec ? false,
+  preserveBinary ? false,
 }:
 let
   source = lib.importJSON (./sources + "/${pname}.json");
@@ -29,6 +30,8 @@ stdenvNoCC.mkDerivation {
 
   nativeBuildInputs = lib.optional isZip unzip;
   dontUnpack = true;
+  # Bun standalone executables carry an embedded payload.
+  dontFixup = if preserveBinary then true else null;
 
   installPhase =
     if lib.hasSuffix ".tar.gz" asset.asset then

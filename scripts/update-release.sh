@@ -42,6 +42,7 @@ die() {
   exit 1
 }
 
+sums=
 if [[ $package == terraform ]]; then
   base="https://releases.hashicorp.com/terraform/$version"
   sums="terraform_${version}_SHA256SUMS"
@@ -58,18 +59,21 @@ if [[ $package == terraform ]]; then
 else
   base="https://github.com/$repo/releases/download/$tag"
   gh release view "$tag" --repo "$repo" --json assets >"$tmp_dir/release.json"
-  if [[ $package != safe-chain ]]; then
-    case "$package" in
-    waza | panepals | markdown-formatter) sums=checksums.txt ;;
-    databricks-cli) sums="databricks_cli_${version}_SHA256SUMS" ;;
-    reco) sums=SHA256SUMS ;;
-    esac
+  case "$package" in
+  waza | panepals | markdown-formatter) sums=checksums.txt ;;
+  databricks-cli) sums="databricks_cli_${version}_SHA256SUMS" ;;
+  reco) sums=SHA256SUMS ;;
+  safe-chain | backlog-md) ;;
+  *) die "missing checksum policy" ;;
+  esac
+  if [[ -n $sums ]]; then
     gh release download "$tag" --repo "$repo" -p "$sums" -O "$tmp_dir/checksums"
   fi
 fi
 
+systems="$(jq -er '.assets | keys | if length == 0 then error("missing assets") else .[] end' "$target")"
 assets_json='{}'
-for system in aarch64-darwin aarch64-linux x86_64-linux; do
+while IFS= read -r system; do
   asset="$(jq -r --arg s "$system" '.assets[$s].asset' "$target")"
   asset="${asset//"$current"/$version}"
 
@@ -78,7 +82,7 @@ for system in aarch64-darwin aarch64-linux x86_64-linux; do
     [[ $digest =~ ^sha256:[0-9a-f]{64}$ ]] || die "missing GitHub digest for $asset"
     hex="${digest#sha256:}"
   fi
-  if [[ $package != safe-chain ]]; then
+  if [[ -n $sums ]]; then
     checksum="$(awk -v asset="$asset" '$2 == asset { print $1 }' "$tmp_dir/checksums")"
     [[ $checksum =~ ^[0-9a-f]{64}$ ]] || die "missing checksum for $asset"
     [[ $package == terraform || $hex == "$checksum" ]] || die "GitHub digest mismatch for $asset"
@@ -89,7 +93,7 @@ for system in aarch64-darwin aarch64-linux x86_64-linux; do
   [[ $fetched == "$sri" ]] || die "downloaded hash mismatch for $asset"
 
   assets_json="$(jq -c --arg s "$system" --arg a "$asset" --arg h "$sri" '. + {($s): {asset: $a, hash: $h}}' <<<"$assets_json")"
-done
+done <<<"$systems"
 
 generated="$tmp_dir/source.json"
 jq -n --arg v "$version" --argjson a "$assets_json" '{version: $v, assets: $a}' >"$generated"
