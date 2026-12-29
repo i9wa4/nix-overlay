@@ -53,7 +53,7 @@ in
       flag=--version
       case "$name" in
         panepals.json|markdown-formatter.json) flag=version ;;
-        backlog-md.json) continue ;;
+        backlog-md.json|okf-validate.json) continue ;;
       esac
       output="$(nix run ".#''${name%.json}" -- "$flag")"
       echo "$output"
@@ -74,6 +74,7 @@ in
       "''${fixture[@]}" task create "Overlay synthetic task"
       "''${fixture[@]}" task list --plain | grep -F 'Overlay synthetic task'
     )
+    ${packages.okf-validate}/bin/okf-validate --help
     ${packages.cf}/bin/cf --version
     ${packages.vde-layout}/bin/vde-layout --help
     ${packages.vde-monitor}/bin/vde-monitor claude hooks print | jq -e '.hooks | has("PreToolUse")'

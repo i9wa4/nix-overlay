@@ -3,8 +3,39 @@ let
   inherit (pkgs) lib;
   release = pkgs.callPackage ./release-package.nix;
   npm = pkgs.callPackage ./npm-package.nix;
+  okf = lib.importJSON ./sources/okf-validate.json;
+  okfPython = pkgs.python3.withPackages (ps: [ ps.pyyaml ]);
 in
 {
+  okf-validate = pkgs.stdenvNoCC.mkDerivation {
+    pname = "okf-validate";
+    inherit (okf) version;
+    src = pkgs.fetchFromGitHub {
+      owner = "open-knowledge-format";
+      repo = "open-knowledge-format";
+      inherit (okf) rev hash;
+    };
+
+    nativeBuildInputs = [ pkgs.makeWrapper ];
+    dontBuild = true;
+    installPhase = ''
+      runHook preInstall
+      install -Dm644 skills/okf-generate/scripts/validate.py "$out/libexec/okf-validate/validate.py"
+      install -Dm644 LICENSE.md "$out/share/licenses/okf-validate/LICENSE.md"
+      makeWrapper "${okfPython}/bin/python3" "$out/bin/okf-validate" \
+        --add-flags "$out/libexec/okf-validate/validate.py"
+      runHook postInstall
+    '';
+
+    meta = {
+      description = "Official Open Knowledge Format bundle validator";
+      homepage = "https://github.com/open-knowledge-format/open-knowledge-format";
+      license = lib.licenses.asl20;
+      mainProgram = "okf-validate";
+      platforms = lib.platforms.unix;
+    };
+  };
+
   panepals = release {
     pname = "panepals";
     mainProgram = "panepals";
