@@ -142,6 +142,7 @@ in
       treefmt = {
         enable = true;
         entry = "${config.treefmt.build.wrapper}/bin/treefmt";
+        args = [ "--no-cache" ];
       };
     };
   };
