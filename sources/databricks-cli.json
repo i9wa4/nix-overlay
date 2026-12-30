@@ -1,17 +1,17 @@
 {
-  "version": "1.33.0",
+  "version": "1.34.0",
   "assets": {
     "aarch64-darwin": {
-      "asset": "databricks_cli_1.33.0_darwin_arm64.zip",
-      "hash": "sha256-RMVG4CCcsspx40p6xsPhvGgxAcolEQqGld5yuZjknY8="
+      "asset": "databricks_cli_1.34.0_darwin_arm64.zip",
+      "hash": "sha256-nx5CmrbssF2AN7dRg5Uu3TZ4eQ+8zl8seOwVxs1rWPw="
     },
     "aarch64-linux": {
-      "asset": "databricks_cli_1.33.0_linux_arm64.zip",
-      "hash": "sha256-BDmkJbf2IkKs/eUwmne0BPX4lq3WeLnzmonXM6Efr7Y="
+      "asset": "databricks_cli_1.34.0_linux_arm64.zip",
+      "hash": "sha256-YlZE+/oKSK5o0Vw6pgP8HsOS6+diMUCgv1yMM76AdtY="
     },
     "x86_64-linux": {
-      "asset": "databricks_cli_1.33.0_linux_amd64.zip",
-      "hash": "sha256-QtTqzOD6Wh/nqVAoa2v1tZ01DHOYCr69Hq7Ha44Iefg="
+      "asset": "databricks_cli_1.34.0_linux_amd64.zip",
+      "hash": "sha256-Dyo4woSywXKjjJMXc51AgMcAPIMtqrY4ehvqGRLdi3k="
     }
   }
 }
