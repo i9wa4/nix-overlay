@@ -18,7 +18,9 @@ updates:
       prefix: "chore(deps)"
 
   - package-ecosystem: "nix"
-    directory: "/"
+    directories:
+      - "/"
+      - "/dev"
     schedule:
       interval: "monthly"
     cooldown:

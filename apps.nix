@@ -23,6 +23,37 @@ in
         nix
       ])
       ''
+        if [[ ''${1-} == --locks ]]; then
+          shift
+          if [[ ! -f flake.nix || ! -f dev/flake.nix ]]; then
+            echo "Run the lock updater from the nix-overlay root." >&2
+            exit 1
+          fi
+          if (( $# == 0 )); then
+            nix flake update
+            cd -- ./dev
+            exec nix flake update
+          fi
+          lock_scope="$1"
+          shift
+          for input in "$@"; do
+            if [[ ! $input =~ ^[a-zA-Z_][a-zA-Z0-9_-]*(/[a-zA-Z_][a-zA-Z0-9_-]*)*$ ]]; then
+              echo "Invalid Nix input name: $input" >&2
+              exit 2
+            fi
+          done
+          case "$lock_scope" in
+            root) exec nix flake update "$@" ;;
+            dev)
+              cd -- ./dev
+              exec nix flake update "$@"
+              ;;
+            *)
+              echo "Usage: nix run '.#update' -- --locks [root|dev [INPUT...]]" >&2
+              exit 2
+              ;;
+          esac
+        fi
         exec ${pkgs.bash}/bin/bash ${./scripts/update-release.sh} "$@"
       '';
 

@@ -26,6 +26,10 @@ Use `overlays.default` to add the packages to nixpkgs. Waza is the default
 package and app. Allow the non-free licenses for Databricks CLI and Terraform
 in your nixpkgs configuration.
 
+Remove the downstream `nix-overlay.inputs.git-hooks.follows` override
+when updating to the partitioned overlay. The overlay now locks its git-hooks
+input in its private development flake.
+
 ## 2. Updates
 
 - Release binaries: `sources/*.json` records versions and SHA-256 hashes for

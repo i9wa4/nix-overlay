@@ -16,6 +16,11 @@ From the repository root, run `nix run '.#update' -- reco` to refresh one pin,
 `nix run '.#scan'` to check npm downloads and `nix run '.#smoke'` to test CLIs.
 CI repeats the scan hourly on the default branch.
 
+From the repository root, use `nix run '.#update' -- --locks` to refresh
+both flake locks. To update one input in a specific lock, select its flake,
+for example `nix run '.#update' -- --locks root nixpkgs` or
+`nix run '.#update' -- --locks dev git-hooks`.
+
 For manual npm updates, edit the exact version in `npm/<package>/package.json`
 and regenerate the lockfile in that directory:
 
