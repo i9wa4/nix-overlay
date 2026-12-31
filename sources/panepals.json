@@ -1,18 +1,18 @@
 {
-  "version": "0.33.0",
+  "version": "0.34.0",
   "assets": {
     "aarch64-darwin": {
-      "asset": "panepals_0.33.0_darwin_arm64.tar.gz",
-      "hash": "sha256-vjVdhOSgrlk0splq8R5TjbxltNwWzZkS6JFwsYj+loA="
+      "asset": "panepals_0.34.0_darwin_arm64.tar.gz",
+      "hash": "sha256-U5hlJTp65pEy5AT4wrztqEKNC3uGwRpQjDb/pJOdZXE="
     },
     "aarch64-linux": {
-      "asset": "panepals_0.33.0_linux_arm64.tar.gz",
-      "hash": "sha256-HZ8ErjLPbGanL5VxqkY41JsLlCfAFJmIogKR8amUTvU="
+      "asset": "panepals_0.34.0_linux_arm64.tar.gz",
+      "hash": "sha256-oC2uxFCtH9XaslmjfAGqdsD5XazJF2Rdoaf7Km303XM="
     },
     "x86_64-linux": {
-      "asset": "panepals_0.33.0_linux_amd64.tar.gz",
-      "hash": "sha256-zxgGRN0qL8ZmpNNpqs+65v2fwiczKmS2Kxx7qTFBF6I="
+      "asset": "panepals_0.34.0_linux_amd64.tar.gz",
+      "hash": "sha256-DU9IlugCb9cafpgoXghJvLYNN7GuiwL5fxiAs8ENuzE="
     }
   },
-  "rev": "8aa660bd76a74420920f72826557f86393ee0f03"
+  "rev": "bbb91070b142d87c7ef8751f8bab712617d3a731"
 }
